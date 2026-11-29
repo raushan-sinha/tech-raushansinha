@@ -66,6 +66,10 @@ export async function POST(req: Request) {
             reply: reply || "Sorry I can`t response!"
         })
     } catch (error) {
+        console.log("Error", error);
 
+        return Response.json({
+            reply: "Something went wrong. Please try again later."
+        })
     }
 }
