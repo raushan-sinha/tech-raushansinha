@@ -6,3 +6,13 @@ export async function GET() {
         status: 200
     });
 }
+
+
+// Logic to Connect with Gemini API Backend -
+export async function POST(req: Request) {
+    try {
+        
+    } catch (error) {
+        
+    }
+}
