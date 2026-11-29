@@ -42,7 +42,20 @@ export async function POST(req: Request) {
             }
         );
 
-        
+        // Check Gemini API Errors -
+        if (!response.ok) {
+            const error = await response.text();
+            console.log("Gemini Error", error);
+            return Response.json(
+                {
+                    reply: "Gemini API request failed.",
+                    error: error
+                },
+                {
+                    status: response.status
+                }
+            )
+        }
     } catch (error) {
 
     }
