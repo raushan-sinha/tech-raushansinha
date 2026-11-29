@@ -11,8 +11,9 @@ export async function GET() {
 // Logic to Connect with Gemini API Backend -
 export async function POST(req: Request) {
     try {
-        
+        // Get messages from User(Frontend) -
+        const { messages } = await req.json();
     } catch (error) {
-        
+
     }
 }
