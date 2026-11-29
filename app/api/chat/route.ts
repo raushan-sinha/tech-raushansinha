@@ -56,6 +56,15 @@ export async function POST(req: Request) {
                 }
             )
         }
+
+        // Get response from Gemini -
+        const data = await response.json();
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+        // Send response to frontend -
+        return Response.json({
+            reply: reply || "Sorry I can`t response!"
+        })
     } catch (error) {
 
     }
