@@ -1,3 +1,5 @@
+import { SYSTEM_PROMPT } from "@/lib/profile";
+
 // Check Backend running health -
 export async function GET() {
     return Response.json({
@@ -13,6 +15,34 @@ export async function POST(req: Request) {
     try {
         // Get messages from User(Frontend) -
         const { messages } = await req.json();
+
+        // Send to Gemini Server -
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL}:generateContent`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": process.env.GEMINI_API_KEY!
+                },
+                body: JSON.stringify({
+                    systemInstruction: {
+                        parts: [{ text: SYSTEM_PROMPT }]
+                    },
+
+                    contents: messages.slice(-4).map((message: any) => ({
+                        role: message.role === 'assistant' ? 'model' : 'user',
+                        parts: [{ text: message.content }]
+                    })),
+
+                    generationConfig: {
+                        temperature: 0.3,
+                        maxOutputTokens: 200
+                    },
+                }),
+            }
+        );
+
+        
     } catch (error) {
 
     }
