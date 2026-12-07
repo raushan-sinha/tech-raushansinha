@@ -1,5 +1,6 @@
 'use client'
 import { Contact, HeroSection, ProjectsSection, SkillSection } from "@/components/sections";
+import ChatBot from "@/components/ui/ChatBot";
 import { HeroSectionData } from "@/data/heroSection.data";
 import { FallingLeaves } from "falling-leaves/react";
 import { Snowfall } from "falling-snow/react";
@@ -32,6 +33,7 @@ export default function Home() {
             <SkillSection />
             <ProjectsSection />
             <Contact />
+            <ChatBot />
         </main>
     );
 }
