@@ -20,7 +20,7 @@ export default function ChatBot() {
 
         // API handling with backend -
         try {
-            const response = await fetch("api/chat", {
+            const response = await fetch("/api/chat", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
