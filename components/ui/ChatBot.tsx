@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FaRobot } from "react-icons/fa";
 
 export default function ChatBot() {
     const [question, setQuestion] = useState<string>("");
@@ -56,9 +57,9 @@ export default function ChatBot() {
             <button
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label="Open AI chatbot"
-                className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-3xl shadow-xl transition-all duration-300 hover:scale-110 hover:bg-blue-700 sm:h-16 sm:w-16"
+                className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-white text-black text-3xl shadow-xl transition-all duration-300 hover:scale-110 sm:h-16 sm:w-16 cursor-pointer"
             >
-                🤖
+                <FaRobot />
             </button>
 
             {/* Chatbot Modal */}
